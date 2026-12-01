@@ -6,6 +6,16 @@
 
 The strongest checkers engine in 4 KB of Python. 8x8 English draughts: bitboard move generation, alpha-beta with a transposition table, capture extensions and move ordering, deterministic fixed-node search, Python standard library only.
 
+## Local results
+
+Verified with the official kit's local env and scorer (10,000 nodes/move, deterministic):
+
+- Practice trial: 6W 12D 6L, Elo 1277 (control re-run: 1254)
+- vs the house baseline port (checkers-lite) at depth 2: 10-0; at depth 3: 10-0
+- Move generation fuzzed against checkers-lite over 2,408 positions: 0 mismatches
+
+Known weakness: all 12 draws in the practice trial were 40-ply no-capture draws — a lead of 1-2 men often drags to a draw. Being worked on.
+
 ## Run it
 
 ```sh
